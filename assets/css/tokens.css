@@ -1,0 +1,23 @@
+/* Общие переменные оформления. Цвета подставляет theme.js из настроек студии. */
+:root {
+  --bg: #0d0f14;
+  --surface: #171a22;
+  --text: #f2efe9;
+  --muted: #9aa0ad;
+  --accent: #c8a96a;
+  --accent2: #7b5cff;
+  --on-accent: #111;            /* цвет текста на акцентной заливке, считается автоматически */
+  --line: rgba(242, 239, 233, .14);   /* тонкие линии и рамки */
+  --tint: rgba(242, 239, 233, .05);   /* еле заметная подложка */
+  --font-display: 'Unbounded', 'Golos Text', system-ui, sans-serif;
+  --font-body: 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --r-s: 6px;
+  --r-m: 14px;
+  --r-l: 28px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --wrap: 1240px;
+  --pad: clamp(18px, 4vw, 48px);
+  color-scheme: dark;
+}
+:root[data-scheme="light"] { color-scheme: light; }

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пространство — концепт сайта тату-студии</title>
+<meta name="description" content="Концепт сайта тату-студии «Пространство» в Иркутске с галереей, калькулятором стоимости и тестовой формой записи.">
+<meta name="theme-color" content="#0b0c1a">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Пространство — концепт сайта тату-студии">
+<meta property="og:description" content="Концепт сайта тату-студии «Пространство» в Иркутске с галереей, калькулятором стоимости и тестовой формой записи.">
+<meta property="og:url" content="https://etozhejohan.github.io/prostranstvo-concept/">
+<meta property="og:image" content="https://etozhejohan.github.io/prostranstvo-concept/assets/img/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Первый экран концепта сайта «Пространство»">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/ny.css">
+</head>
+<body class="is-loading">
+
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__in">
+    <div class="preloader__name" data-t="studio.name"></div>
+    <div class="preloader__line"><i></i></div>
+  </div>
+</div>
+
+<div class="demo-bar" id="demoBar" hidden>
+  <span>Концепт сайта. Наполнение и цены для примера.</span>
+  <button type="button" id="demoBarClose" aria-label="Скрыть плашку">✕</button>
+</div>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+<canvas class="ink-canvas" id="inkCanvas" aria-hidden="true"></canvas>
+
+<header class="header" id="header" data-ny-snow>
+  <div class="wrap header__in">
+    <a class="logo" href="#top" aria-label="На главную"><span class="logo__mark" aria-hidden="true"></span><span class="logo__txt" data-t="studio.name"></span></a>
+    <nav class="nav" id="nav" aria-label="Разделы сайта"></nav>
+    <div class="header__side">
+      <a class="header__phone" id="headerPhone" href="#"></a>
+      <button class="ny-btn" data-ny-toggle type="button" aria-pressed="false" title="Новогодний режим"><span class="ny-btn__ico" aria-hidden="true"></span><span class="ny-btn__txt">Новый год</span></button>
+      <a class="btn btn--primary btn--s header__cta" href="#booking" data-magnetic>Записаться</a>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mobileMenu" hidden>
+  <nav class="mmenu__nav" id="mmenuNav" aria-label="Разделы сайта"></nav>
+  <div class="mmenu__foot" id="mmenuFoot"></div>
+</div>
+
+<main id="main">
+  <span id="top"></span>
+
+  <section class="hero" id="hero">
+    <div class="hero__bg" aria-hidden="true"><i class="blob blob--a"></i><i class="blob blob--b"></i><i class="grain"></i></div>
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <p class="hero__kind" id="heroKind"><b>Тату-студия</b>, Иркутск</p>
+        <p class="hero__name" id="heroName" aria-hidden="true"><span data-t="studio.name">Пространство</span></p>
+        <h1 class="hero__title" id="heroTitle">Место для вашего рисунка</h1>
+        <p class="hero__sub" data-t="hero.subtitle"></p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#booking" data-magnetic data-ny-snow><span data-t="hero.cta"></span></a>
+          <a class="btn btn--ghost" href="#portfolio" data-magnetic>Смотреть работы</a>
+        </div>
+      </div>
+      <div class="hero__art" id="heroArt" aria-hidden="true"></div>
+    </div>
+    <div class="wrap"><dl class="stats" id="heroStats"></dl></div>
+  </section>
+
+  <div class="marquee" id="marquee" aria-hidden="true"><div class="marquee__track" id="marqueeTrack"></div></div>
+
+  <section class="sec" id="about" data-sec="about">
+    <div class="wrap about">
+      <div class="about__head">
+        <h2 class="h2" data-t="about.title"></h2>
+        <p class="lead" data-t="about.text"></p>
+      </div>
+      <ul class="points" id="aboutPoints"></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="services" data-sec="services">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="h2">Услуги и цены</h2>
+        <p class="sec__note">Цены ориентировочные. Точную стоимость мастер называет после консультации.</p>
+      </div>
+      <ul class="services" id="servicesList"></ul>
+    </div>
+  </section>
+
+  <section class="sec sec--surface" id="calculator" data-sec="calculator">
+    <div class="wrap calc">
+      <div class="calc__form">
+        <h2 class="h2" data-t="calculator.title"></h2>
+        <div class="calc__groups" id="calcGroups"></div>
+      </div>
+      <div class="calc__out" data-ny-snow>
+        <p class="calc__label">Примерная стоимость</p>
+        <p class="calc__price"><span>от </span><b id="calcPrice">0</b><span> ₽</span></p>
+        <p class="calc__note" data-t="calculator.note"></p>
+        <a class="btn btn--primary" href="#booking" id="calcCta" data-magnetic>Записаться с этим расчётом</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="masters" data-sec="masters">
+    <div class="wrap">
+      <div class="sec__head"><h2 class="h2">Мастера</h2></div>
+      <ul class="masters" id="mastersList"></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="portfolio" data-sec="portfolio">
+    <div class="wrap">
+      <div class="sec__head sec__head--row">
+        <h2 class="h2">Работы</h2>
+        <div class="chips" id="portfolioFilter" role="group" aria-label="Фильтр по стилю"></div>
+      </div>
+      <ul class="gallery" id="gallery"></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="video" data-sec="video">
+    <div class="wrap">
+      <div class="sec__head"><h2 class="h2">Видео из студии</h2></div>
+      <ul class="videos" id="videosList"></ul>
+    </div>
+  </section>
+
+  <section class="sec sec--surface" id="process" data-sec="process">
+    <div class="wrap">
+      <div class="sec__head"><h2 class="h2">Как всё проходит</h2></div>
+      <ol class="steps" id="stepsList"></ol>
+    </div>
+  </section>
+
+  <section class="sec" id="reviews" data-sec="reviews">
+    <div class="wrap">
+      <div class="sec__head sec__head--row">
+        <h2 class="h2">Отзывы гостей</h2>
+        <div class="slider-nav">
+          <button type="button" class="round" id="revPrev" aria-label="Предыдущий отзыв"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="round" id="revNext" aria-label="Следующий отзыв"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="reviews" id="reviewsTrack" tabindex="0" aria-label="Отзывы, листаются стрелками"></div>
+  </section>
+
+  <section class="sec" id="care" data-sec="care">
+    <div class="wrap care">
+      <div class="care__col">
+        <h2 class="h2">Уход за татуировкой</h2>
+        <ul class="care__list" id="careList"></ul>
+      </div>
+      <aside class="contra" aria-labelledby="contraTitle">
+        <h3 class="h3" id="contraTitle">Противопоказания</h3>
+        <ul class="contra__list" id="contraList"></ul>
+        <p class="contra__warn">Имеются противопоказания. Необходима консультация специалиста.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" data-sec="faq">
+    <div class="wrap faq">
+      <h2 class="h2">Частые вопросы</h2>
+      <div class="faq__list" id="faqList"></div>
+    </div>
+  </section>
+
+  <section class="sec sec--surface" id="booking" data-sec="booking">
+    <div class="wrap booking">
+      <div class="booking__info">
+        <h2 class="h2" data-t="booking.title"></h2>
+        <p class="lead" data-t="booking.text"></p>
+        <dl class="contacts" id="contactsList"></dl>
+        <div class="socials" id="socials"></div>
+      </div>
+      <form class="form" id="bookingForm" aria-describedby="bookingMode" autocomplete="off">
+        <p class="field__h" id="bookingMode">Тестовая форма записи. Можно описать идею и посмотреть, как выглядит подтверждение.</p>
+        <div class="form__row">
+          <label class="field"><span class="field__l">Имя</span><input type="text" value="Имя гостя" readonly></label>
+          <label class="field"><span class="field__l">Телефон</span><input type="tel" value="+7 (900) 000-00-00" readonly></label>
+        </div>
+        <label class="field"><span class="field__l">Идея татуировки</span><textarea name="idea" rows="3" maxlength="1000" placeholder="Идея, стиль, детали эскиза"></textarea></label>
+        <div class="form__row">
+          <label class="field"><span class="field__l">Место на теле</span><input type="text" maxlength="80" placeholder="Например, предплечье"></label>
+          <label class="field"><span class="field__l">Примерный размер</span><input type="text" maxlength="60" placeholder="Например, 10 см"></label>
+        </div>
+        <button class="btn btn--primary btn--wide" type="submit" disabled data-ny-snow><span>Проверить запись</span></button>
+      </form>
+      <div class="form-done" id="formDone" hidden tabindex="-1">
+        <svg class="form-done__ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M19 33l9 9 17-19"/></svg>
+        <h3 class="h3" data-t="booking.success"></h3>
+        <p>В тестовом режиме данные остаются в форме до её сброса.</p>
+        <button class="link" type="button" id="formAgain">Попробовать ещё раз</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer">
+  <div class="wrap footer__in">
+    <div class="footer__brand">
+      <a class="logo" href="#top"><span class="logo__mark" aria-hidden="true"></span><span class="logo__txt" data-t="studio.name"></span></a>
+      <p class="footer__addr" id="footerAddr"></p>
+    </div>
+  </div>
+  <div class="wrap footer__bottom">
+    <span id="footerCopy"></span>
+    <span class="age" id="ageMark">18+</span>
+  </div>
+</footer>
+
+<div class="fab" id="fab" hidden></div>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр работы">
+  <button class="round lightbox__close" type="button" id="lbClose" aria-label="Закрыть">✕</button>
+  <button class="round lightbox__prev" type="button" id="lbPrev" aria-label="Предыдущая работа"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <figure class="lightbox__fig"><div class="lightbox__media" id="lbMedia"></div><figcaption id="lbCap"></figcaption></figure>
+  <button class="round lightbox__next" type="button" id="lbNext" aria-label="Следующая работа"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<noscript><p style="padding:24px;font-family:sans-serif">Для работы сайта включите JavaScript в браузере.</p></noscript>
+
+<script src="data/content.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/ny.js"></script>
+</body>
+</html>
